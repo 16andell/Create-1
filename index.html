@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Minecraft Clicker</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Venstre og høyre side */
+    .left {
+        width: 70%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .right {
+        width: 30%;
+        border-left: 4px solid black;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    /* Gressblokk */
+    .grass-container {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .grass-container img {
+        width: 200px;
+        height: 200px;
+        image-rendering: pixelated;
+    }
+
+    .grass-counter {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 40px;
+        font-weight: bold;
+        color: black;
+        pointer-events: none;
+    }
+
+    /* Rader på høyre side */
+    .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 2px solid black;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    .row img {
+        width: 40px;
+        height: 40px;
+        image-rendering: pixelated;
+    }
+
+    .row span {
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<!-- Venstre side -->
+<div class="left">
+    <div class="grass-container" onclick="incrementGrass()">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/4/4c/Grass_Block_JE7_BE6.png">
+        <div class="grass-counter" id="grassCount">0</div>
+    </div>
+</div>
+
+<!-- Høyre side -->
+<div class="right">
+    <div class="row" onclick="incrementRow(0)">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/1e/Diamond_Sword_JE3_BE3.png">
+        <span id="row0">0</span>
+    </div>
+
+    <div class="row" onclick="incrementRow(1)">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Diamond_Pickaxe_JE3_BE3.png">
+        <span id="row1">0</span>
+    </div>
+
+    <div class="row" onclick="incrementRow(2)">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/2/2c/Diamond_Axe_JE3_BE3.png">
+        <span id="row2">0</span>
+    </div>
+
+    <div class="row" onclick="incrementRow(3)">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/5/56/Bucket_JE2_BE2.png">
+        <span id="row3">0</span>
+    </div>
+
+    <div class="row" onclick="incrementRow(4)">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/4/4d/Diamond_Shovel_JE3_BE3.png">
+        <span id="row4">0</span>
+    </div>
+</div>
+
+<script>
+    let grassCount = 0;
+    let rowCounts = [0, 0, 0, 0, 0];
+
+    function incrementGrass() {
+        grassCount++;
+        document.getElementById("grassCount").textContent = grassCount;
+    }
+
+    function incrementRow(index) {
+        rowCounts[index]++;
+        document.getElementById("row" + index).textContent = rowCounts[index];
+    }
+</script>
+
+</body>
+</html>
