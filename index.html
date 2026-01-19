@@ -3,128 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <title>Minecraft Clicker</title>
+
+<!-- Pixel-font -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
     body {
         margin: 0;
         height: 100vh;
         display: flex;
-        font-family: Arial, sans-serif;
+        background: #7ec850;
+        font-family: 'Press Start 2P', cursive;
     }
 
-    /* Venstre og høyre side */
     .left {
         width: 70%;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        position: relative;
     }
 
     .right {
         width: 30%;
-        border-left: 4px solid black;
+        border-left: 6px solid black;
+        background: #c6c6c6;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 15px;
-        padding: 20px;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    /* Counter over block */
+    .grass-counter {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: black;
     }
 
     /* Gressblokk */
-    .grass-container {
-        position: relative;
+    .grass {
+        width: 160px;
+        height: 160px;
         cursor: pointer;
-    }
-
-    .grass-container img {
-        width: 200px;
-        height: 200px;
         image-rendering: pixelated;
+        border: 4px solid black;
     }
 
-    .grass-counter {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: 40px;
-        font-weight: bold;
-        color: black;
-        pointer-events: none;
-    }
-
-    /* Rader på høyre side */
+    /* Oppgraderingsrader */
     .row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border: 2px solid black;
-        padding: 10px;
+        background: #8b8b8b;
+        border: 4px solid black;
+        padding: 8px;
         cursor: pointer;
     }
 
-    .row img {
-        width: 40px;
-        height: 40px;
+    .row:hover {
+        background: #9e9e9e;
+    }
+
+    .row-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .icon {
+        width: 32px;
+        height: 32px;
         image-rendering: pixelated;
     }
 
     .row span {
-        font-size: 24px;
-        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .cost {
+        font-size: 10px;
+        color: #222;
     }
 </style>
 </head>
 <body>
 
-<!-- Venstre side -->
+<!-- VENSTRE SIDE -->
 <div class="left">
-    <div class="grass-container" onclick="incrementGrass()">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/4/4c/Grass_Block_JE7_BE6.png">
-        <div class="grass-counter" id="grassCount">0</div>
-    </div>
+    <div class="grass-counter" id="grassCount">0</div>
+
+    <!-- Gressblokk (pixel-SVG) -->
+    <svg class="grass" onclick="clickGrass()" viewBox="0 0 16 16">
+        <rect width="16" height="6" fill="#3faa2a"/>
+        <rect y="6" width="16" height="10" fill="#8b5a2b"/>
+        <rect y="6" width="16" height="2" fill="#6b4423"/>
+    </svg>
 </div>
 
-<!-- Høyre side -->
+<!-- HØYRE SIDE -->
 <div class="right">
-    <div class="row" onclick="incrementRow(0)">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/1e/Diamond_Sword_JE3_BE3.png">
-        <span id="row0">0</span>
+
+    <div class="row" onclick="buyUpgrade(0)">
+        <div class="row-left">
+            🔪
+            <span>Sverd</span>
+        </div>
+        <div>
+            <span id="u0">0</span><br>
+            <span class="cost">Kost: <span id="c0">10</span></span>
+        </div>
     </div>
 
-    <div class="row" onclick="incrementRow(1)">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Diamond_Pickaxe_JE3_BE3.png">
-        <span id="row1">0</span>
+    <div class="row" onclick="buyUpgrade(1)">
+        <div class="row-left">
+            ⛏️
+            <span>Hakke</span>
+        </div>
+        <div>
+            <span id="u1">0</span><br>
+            <span class="cost">Kost: <span id="c1">25</span></span>
+        </div>
     </div>
 
-    <div class="row" onclick="incrementRow(2)">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/2/2c/Diamond_Axe_JE3_BE3.png">
-        <span id="row2">0</span>
+    <div class="row" onclick="buyUpgrade(2)">
+        <div class="row-left">
+            🪓
+            <span>Øks</span>
+        </div>
+        <div>
+            <span id="u2">0</span><br>
+            <span class="cost">Kost: <span id="c2">50</span></span>
+        </div>
     </div>
 
-    <div class="row" onclick="incrementRow(3)">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/5/56/Bucket_JE2_BE2.png">
-        <span id="row3">0</span>
+    <div class="row" onclick="buyUpgrade(3)">
+        <div class="row-left">
+            🪣
+            <span>Bøtte</span>
+        </div>
+        <div>
+            <span id="u3">0</span><br>
+            <span class="cost">Kost: <span id="c3">100</span></span>
+        </div>
     </div>
 
-    <div class="row" onclick="incrementRow(4)">
-        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/4/4d/Diamond_Shovel_JE3_BE3.png">
-        <span id="row4">0</span>
+    <div class="row" onclick="buyUpgrade(4)">
+        <div class="row-left">
+            🥄
+            <span>Spade</span>
+        </div>
+        <div>
+            <span id="u4">0</span><br>
+            <span class="cost">Kost: <span id="c4">200</span></span>
+        </div>
     </div>
+
 </div>
 
 <script>
-    let grassCount = 0;
-    let rowCounts = [0, 0, 0, 0, 0];
+    let grass = 0;
+    let perClick = 1;
 
-    function incrementGrass() {
-        grassCount++;
-        document.getElementById("grassCount").textContent = grassCount;
+    const upgrades = [
+        { count: 0, cost: 10, bonus: 1 },
+        { count: 0, cost: 25, bonus: 2 },
+        { count: 0, cost: 50, bonus: 3 },
+        { count: 0, cost: 100, bonus: 5 },
+        { count: 0, cost: 200, bonus: 10 }
+    ];
+
+    function clickGrass() {
+        grass += perClick;
+        updateUI();
     }
 
-    function incrementRow(index) {
-        rowCounts[index]++;
-        document.getElementById("row" + index).textContent = rowCounts[index];
+    function buyUpgrade(i) {
+        if (grass >= upgrades[i].cost) {
+            grass -= upgrades[i].cost;
+            upgrades[i].count++;
+            perClick += upgrades[i].bonus;
+            upgrades[i].cost = Math.floor(upgrades[i].cost * 1.6);
+            updateUI();
+        }
+    }
+
+    function updateUI() {
+        document.getElementById("grassCount").textContent = grass;
+
+        upgrades.forEach((u, i) => {
+            document.getElementById("u" + i).textContent = u.count;
+            document.getElementById("c" + i).textContent = u.cost;
+        });
     }
 </script>
 
